@@ -12,6 +12,12 @@ For each integer $N$ from 81 through 142, Fausto A. C. Cariboni's catalogue give
 
 The CSV gives all 62 supports, an attaining subset for each, and the number of strictly increasing triples in each support. A triple has the form $a,a+d,a+2d$ with $d>0$, and each triple is counted once. Across the 62 rows, gaps of 2, 3, 4, 5, 6, 7, and 8 occur 1, 6, 9, 19, 13, 13, and 1 times, respectively. [Full CSV](internal-three.csv)
 
+## Minimum covers by three-term-free sets
+
+Every one of the 62 fixed supports requires exactly three three-term-free sets to cover it. In every row the specified maximum witness can serve as the first color class. Its complement can be partitioned into two further three-term-free classes. In 19 cases the witness already occupies at least half of the support, even though no two three-term-free classes cover the support. The equivalence proved in Lean allows overlapping cover sets.
+
+Lean 4.33.1 checked the 62 exact color minima and the 62 cardinalities of the first classes in one run. The first class in each row is the same set used for the independent maximum calculation. Every one of the 124 axiom audits contains only `propext`, `Classical.choice`, and `Quot.sound`. [All color classes](cover-colors.csv) · [Lean covering proofs](ThreeColorCovers.lean)
+
 ## How the bounds were obtained
 
 The lower bound is an explicit subset $W_N\subseteq S_N$ of size $m_N$. Lean checks the sizes of both sets, the containment, the absence of three-term progressions in $W_N$, and the absence of four-term progressions in $S_N$. For each positive difference that fits inside the interval, the proof intersects shifted copies of a bit mask. A set bit in the intersection would identify the start of a progression. The published extremal values for the whole interval come from the linked OEIS tables. [Lean witnesses](PublishedSupportWitnesses.lean)
@@ -45,4 +51,5 @@ cd "${OMA_FC:?Set OMA_FC to the prepared formal-conjectures checkout}"
 lake build OMAReductions.R_Erdos142_erdos_142_variants_lower_R2_H1_R1
 lake env lean "$witness_file"
 lake env lean "$(dirname "$witness_file")/ExactMaximum81.lean"
+lake env lean "$(dirname "$witness_file")/ThreeColorCovers.lean"
 ```
