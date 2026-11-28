@@ -18,7 +18,7 @@ The lower bound is an explicit subset $W_N\subseteq S_N$ of size $m_N$. Lean che
 
 For the upper bound, one Boolean variable selects each site of $S_N$. Each increasing triple contributes a clause forbidding the simultaneous selection of its three sites. A cardinality constraint asks for at least $m_N+1$ selected sites. CaDiCaL returned UNSAT for all 62 formulas. Each CSV row records the SHA-256 digest of the DIMACS formula used to rule out a larger subset. These finite calculations leave the asymptotic comparison of $r_4(N)$ and $r_3(N)$ open. [Replay script](replay_upper.py)
 
-**Verification status.** Lean 4.33.1 checked all 62 lower witnesses. The axiom audit reports only `propext`, `Classical.choice`, and `Quot.sound`. The replay script independently checked every witness, support, triple count, and CNF digest. It then verified all 62 CaDiCaL LRAT traces through the empty clause in a single serial run. For example, at $N=81$ the witness selects 19 sites and the trace rules out 20 from the published 37-site support.
+**Verification status.** Lean 4.33.1 checked all 62 lower witnesses. The axiom audit reports only `propext`, `Classical.choice`, and `Quot.sound`. The replay script independently checked every witness, support, triple count, and CNF digest. It then verified all 62 CaDiCaL LRAT traces through the empty clause in a single serial run. For $N=81$, Lean also proves that 19 is the greatest attainable size on the 37-site support. The proof splits on whether particular sites are included, uses disjoint progressions and pairwise conflicts to bound each case, and exhibits 19 attaining sites. It checks 559 small claims and finishes in the same three-axiom audit. [Complete Lean proof for N = 81](ExactMaximum81.lean)
 
 ## Reproduce the checks
 
@@ -44,4 +44,5 @@ witness_file="$(pwd)/PublishedSupportWitnesses.lean"
 cd "${OMA_FC:?Set OMA_FC to the prepared formal-conjectures checkout}"
 lake build OMAReductions.R_Erdos142_erdos_142_variants_lower_R2_H1_R1
 lake env lean "$witness_file"
+lake env lean "$(dirname "$witness_file")/ExactMaximum81.lean"
 ```
